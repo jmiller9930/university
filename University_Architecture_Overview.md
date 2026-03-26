@@ -22,6 +22,14 @@ Stand up a reusable “Teacher” gateway where any new agent enrolls, practices
 - Determinism first: prefer rubric/golden-answer grading before free-text LLM grading.
 - Portability: single-file DB and YAML/JSON lesson packs for easy distribution.
 - Separation: training pipeline lives outside production agents; no cross-coupled code.
+- Affordances & Incentives: define what an agent is allowed to do (actions/tools) and how it is rewarded/penalized (objectives/guardrails) so emergent strategies stay useful and safe.
+
+## Affordances & Incentive Design (how we get “PhD” agents)
+- Affordances (actions): enumerate allowed operations per lesson (e.g., query CMDB, fetch logs, propose fix, run change). Disallow hazardous actions unless explicitly approved.
+- Incentives (rewards): primary goal (task success) plus shaping terms: context fidelity, safety/guardrail adherence, hallucination penalty, blast-radius minimization, evidence/citation requirement, time/effort efficiency.
+- Safety penalties: instability, missing approvals, acting on stale/unauthorized data, uncited claims.
+- Curriculum shaping: start constrained (fewer actions, stricter penalties), then relax as scores stabilize to encourage creative but safe strategies.
+- Telemetry: log step-level events with scores so we can show emergent behavior and why it was rewarded.
 
 ## Core Components (conceptual)
 - Lesson Registry: versioned definitions of lessons (inputs, expected behaviors, rubrics).
