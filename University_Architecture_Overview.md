@@ -23,6 +23,7 @@ Stand up a reusable “Teacher” gateway where any new agent enrolls, practices
 - Portability: single-file DB and YAML/JSON lesson packs for easy distribution.
 - Separation: training pipeline lives outside production agents; no cross-coupled code.
 - Affordances & Incentives: define what an agent is allowed to do (actions/tools) and how it is rewarded/penalized (objectives/guardrails) so emergent strategies stay useful and safe.
+- Perpetual Winner Principle: agents are continuously evaluated and self-improving; “winning” is defined as safe, repeatable goal achievement within guardrails. Exploration is allowed, but promotion/demotion is driven by rolling performance and policy compliance.
 
 ## Affordances & Incentive Design (how we get “PhD” agents)
 - Affordances (actions): enumerate allowed operations per lesson (e.g., query CMDB, fetch logs, propose fix, run change). Disallow hazardous actions unless explicitly approved.
@@ -30,6 +31,7 @@ Stand up a reusable “Teacher” gateway where any new agent enrolls, practices
 - Safety penalties: instability, missing approvals, acting on stale/unauthorized data, uncited claims.
 - Curriculum shaping: start constrained (fewer actions, stricter penalties), then relax as scores stabilize to encourage creative but safe strategies.
 - Telemetry: log step-level events with scores so we can show emergent behavior and why it was rewarded.
+- Perpetual loop: every curriculum run feeds back into readiness and strategy ranking; agents can request more drills or parameter sweeps but cannot raise risk limits without approval.
 
 ## Core Components (conceptual)
 - Lesson Registry: versioned definitions of lessons (inputs, expected behaviors, rubrics).
